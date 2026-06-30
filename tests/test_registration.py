@@ -1,4 +1,4 @@
-from data import EXPECTED_USER_NAME, INVALID_EMAIL
+from data import EXPECTED_USER_NAME, INVALID_EMAIL, TEST_USER
 from helpers import generated_user
 from pages.auth_page import AuthPage
 from pages.header_page import HeaderPage
@@ -28,13 +28,13 @@ class TestRegistration:
         expected_result = True
         assert actual_result == expected_result
 
-    def test_registration_existing_user_shows_error(self, driver, registered_user):
+    def test_registration_existing_user_shows_error(self, driver):
         header_page = HeaderPage(driver)
         auth_page = AuthPage(driver)
         header_page.open()
         header_page.open_login_popup()
         auth_page.switch_to_registration()
-        auth_page.register(registered_user.email, registered_user.password)
+        auth_page.register(TEST_USER.email, TEST_USER.password)
         actual_result = auth_page.are_registration_error_fields_visible()
         expected_result = True
         assert actual_result == expected_result

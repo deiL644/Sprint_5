@@ -1,14 +1,15 @@
+from data import TEST_USER
 from pages.auth_page import AuthPage
 from pages.header_page import HeaderPage
 
 
 class TestLogout:
-    def test_user_can_logout(self, driver, registered_user):
+    def test_user_can_logout(self, driver):
         header_page = HeaderPage(driver)
         auth_page = AuthPage(driver)
         header_page.open()
         header_page.open_login_popup()
-        auth_page.login(registered_user.email, registered_user.password)
+        auth_page.login(TEST_USER.email, TEST_USER.password)
         header_page.logout()
         actual_result = (
             header_page.is_login_button_visible(),

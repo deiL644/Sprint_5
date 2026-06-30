@@ -14,7 +14,7 @@ class User:
     password: str = DEFAULT_PASSWORD
 
 
-TEST_USER = User(email="900900@test.com", password=DEFAULT_PASSWORD)
+TEST_USER = User(email="user900900@mail.ru", password=DEFAULT_PASSWORD)
 
 
 @dataclass(frozen=True)

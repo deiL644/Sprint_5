@@ -1,4 +1,4 @@
-from data import UNAUTHORIZED_LISTING_MODAL_TITLE
+from data import TEST_USER, UNAUTHORIZED_LISTING_MODAL_TITLE
 from helpers import generated_listing
 from pages.auth_page import AuthPage
 from pages.header_page import HeaderPage
@@ -15,14 +15,14 @@ class TestCreateListing:
         expected_result = UNAUTHORIZED_LISTING_MODAL_TITLE
         assert actual_result == expected_result
 
-    def test_authorized_user_can_create_listing(self, driver, registered_user):
+    def test_authorized_user_can_create_listing(self, driver):
         listing = generated_listing()
         header_page = HeaderPage(driver)
         auth_page = AuthPage(driver)
         listing_page = ListingPage(driver)
         header_page.open()
         header_page.open_login_popup()
-        auth_page.login(registered_user.email, registered_user.password)
+        auth_page.login(TEST_USER.email, TEST_USER.password)
         header_page.is_user_avatar_visible()
         header_page.open_create_listing()
         listing_page.fill_listing_form(listing)
