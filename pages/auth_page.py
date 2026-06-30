@@ -23,8 +23,9 @@ class AuthPage(BasePage):
         self.click(AuthLocators.LOGIN_BUTTON)
 
     def are_registration_error_fields_visible(self) -> bool:
-        self.is_visible(AuthLocators.EMAIL_ERROR_FIELD)
-        self.is_visible(AuthLocators.PASSWORD_ERROR_FIELD)
-        self.is_visible(AuthLocators.REPEAT_PASSWORD_ERROR_FIELD)
-        self.is_visible(AuthLocators.EMAIL_ERROR_TEXT)
-        return True
+        return (
+            self.is_visible(AuthLocators.EMAIL_ERROR_FIELD)
+            and self.is_visible(AuthLocators.PASSWORD_ERROR_FIELD)
+            and self.is_visible(AuthLocators.REPEAT_PASSWORD_ERROR_FIELD)
+            and self.is_visible(AuthLocators.EMAIL_ERROR_TEXT)
+        )

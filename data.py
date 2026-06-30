@@ -1,17 +1,20 @@
 from dataclasses import dataclass
-from time import time_ns
 
 
 BASE_URL = "https://qa-desk.education-services.ru"
 DEFAULT_PASSWORD = "Password123"
 EXPECTED_USER_NAME = "User."
 INVALID_EMAIL = "invalid-email"
+UNAUTHORIZED_LISTING_MODAL_TITLE = "Чтобы разместить объявление, авторизуйтесь"
 
 
 @dataclass(frozen=True)
 class User:
     email: str
     password: str = DEFAULT_PASSWORD
+
+
+TEST_USER = User(email="900900@test.com", password=DEFAULT_PASSWORD)
 
 
 @dataclass(frozen=True)
@@ -22,19 +25,3 @@ class Listing:
     category: str = "Книги"
     city: str = "Санкт-Петербург"
     condition: str = "Б/У"
-
-
-def generate_email() -> str:
-    return f"user{time_ns()}@mail.ru"
-
-
-def generated_user() -> User:
-    return User(email=generate_email())
-
-
-def generated_listing() -> Listing:
-    return Listing(
-        title=f"Товар {str(time_ns())[-6:]}",
-        description="Описание товара для автотеста",
-        price="1200",
-    )

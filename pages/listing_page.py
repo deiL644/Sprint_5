@@ -36,10 +36,10 @@ class ListingPage(BasePage):
         self.click(condition_locator)
 
     def created_listing_is_visible_in_profile(self, title: str) -> bool:
-        self.is_visible(ListingLocators.MY_LISTINGS_TITLE)
         card_locator = (
             ListingLocators.LISTING_CARD_BY_TITLE[0],
             ListingLocators.LISTING_CARD_BY_TITLE[1].format(title=title),
         )
-        self.is_visible(card_locator)
-        return True
+        return self.is_visible(ListingLocators.MY_LISTINGS_TITLE) and self.is_visible(
+            card_locator
+        )

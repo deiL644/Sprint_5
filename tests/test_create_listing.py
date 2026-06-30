@@ -1,4 +1,5 @@
-from data import generated_listing
+from data import UNAUTHORIZED_LISTING_MODAL_TITLE
+from helpers import generated_listing
 from pages.auth_page import AuthPage
 from pages.header_page import HeaderPage
 from pages.listing_page import ListingPage
@@ -11,7 +12,7 @@ class TestCreateListing:
         header_page.open()
         header_page.open_create_listing()
         actual_result = listing_page.unauthorized_modal_title()
-        expected_result = "Чтобы разместить объявление, авторизуйтесь"
+        expected_result = UNAUTHORIZED_LISTING_MODAL_TITLE
         assert actual_result == expected_result
 
     def test_authorized_user_can_create_listing(self, driver, registered_user):

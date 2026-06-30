@@ -1,3 +1,4 @@
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -5,7 +6,7 @@ from data import BASE_URL
 
 
 class BasePage:
-    def __init__(self, driver, timeout: int = 10):
+    def __init__(self, driver, timeout: int = 20):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 
@@ -30,12 +31,16 @@ class BasePage:
         return self.wait.until(ec.visibility_of_element_located(locator)).text
 
     def is_visible(self, locator) -> bool:
-        self.wait.until(ec.visibility_of_element_located(locator))
-        return True
+        try:
+            return self.wait.until(ec.visibility_of_element_located(locator)).is_displayed()
+        except TimeoutException:
+            return False
 
     def is_not_visible(self, locator) -> bool:
-        self.wait.until(ec.invisibility_of_element_located(locator))
-        return True
+        try:
+            return bool(self.wait.until(ec.invisibility_of_element_located(locator)))
+        except TimeoutException:
+            return False
 
     def current_path(self) -> str:
         return self.driver.current_url.replace(BASE_URL, "")

@@ -1,4 +1,5 @@
-from data import EXPECTED_USER_NAME, INVALID_EMAIL, generated_user
+from data import EXPECTED_USER_NAME, INVALID_EMAIL
+from helpers import generated_user
 from pages.auth_page import AuthPage
 from pages.header_page import HeaderPage
 
